@@ -26,8 +26,12 @@ jobs:
       - name: Compilar o mod
         run: gradle build --no-daemon
 
+      - name: Listar os arquivos gerados
+        run: find build -name "*.jar" || true
+
       - name: Enviar o jar gerado
         uses: actions/upload-artifact@v4
         with:
           name: ghoulmod
-          path: build/libs/*.jar
+          path: build/**/*.jar
+          if-no-files-found: error
